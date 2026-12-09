@@ -1,0 +1,22 @@
+Under the intended operating conditions, both motors function correctly. Direction control works. 
+Overall, the expected results demonstrate successful implementation of the PWM, encoder, 
+and IMU modules.
+
+1. How did the measured values change with the input condition?
+
+As the PWM duty cycle increased, the expected motor speed increased, 
+resulting in a higher rate of encoder counts. 
+Changing the sign of the duty cycle reversed the motor direction and the direction of the encoder count. 
+The IMU heading, roll, and pitch values changed according to the physical orientation of the sensor.
+
+2. What sources of error may have influenced the readings?
+
+Potential sources of error include electrical noise, loose wiring connections, 
+mechanical friction, encoder timing inaccuracies, motor power supply fluctuations, and 
+IMU calibration errors. External magnetic fields may also affect IMU heading measurements.
+
+3. What calibration step would improve the result?
+
+Calibrating the IMU on a flat, stationary surface and completing its sensor 
+calibration procedure would improve accuracy. 
+
