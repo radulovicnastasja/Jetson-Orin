@@ -1,0 +1,36 @@
+CC = gcc
+
+VOSK_DIR ?= $(HOME)/vosk-linux-aarch64-0.3.45
+
+CFLAGS = -Wall -Wextra -O2 -std=gnu11 -pthread
+CFLAGS += -I$(VOSK_DIR)
+
+LDFLAGS = -L$(VOSK_DIR)
+LDFLAGS += -Wl,-rpath,$(VOSK_DIR)
+
+LDLIBS = -lvosk -lasound -ljson-c
+LDLIBS += -lgpiod -lpthread -lm
+
+TARGET = lab08_best
+
+OBJS = lab08_best.o voice.o encoder.o pwm_best.o imu.o bno055.o pid.o
+
+.RECIPEPREFIX := >
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+>$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+voice_check: check.o voice.o
+>$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+%.o: %.c
+>$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+-include $(OBJS:.o=.d) check.d
+
+clean:
+>rm -f $(OBJS) check.o $(OBJS:.o=.d) check.d $(TARGET) voice_check
+
+.PHONY: all clean
