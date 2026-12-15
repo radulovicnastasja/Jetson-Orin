@@ -1,0 +1,26 @@
+CC = gcc
+
+CFLAGS = -Wall -Wextra -O2 -std=gnu11 -pthread
+
+LDLIBS = -lgpiod -lpthread -lm
+
+TARGET = lab09
+
+OBJS = lab09_main.o vision_receiver.o encoder.o pwm_best.o imu.o bno055.o pid.o
+
+.RECIPEPREFIX := >
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+>$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
+
+%.o: %.c
+>$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+-include $(OBJS:.o=.d)
+
+clean:
+>rm -f $(OBJS) $(OBJS:.o=.d) $(TARGET)
+
+.PHONY: all clean
